@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Beviguen Weekly — Semaine 20</title>
+<style>
+  :root {
+    --bleu-signature: #6096C9;
+    --bleu-profond: #1F3A5F;
+    --bleu-clair: #B8D1E6;
+    --encre: #1A2332;
+    --gris-ardoise: #5A6878;
+    --gris-doux: #C8D2DC;
+    --fond-neutre: #F5F7FA;
+    --blanc: #FFFFFF;
+    --vert: #6BA368;
+    --rouge: #C25450;
+    --ambre: #D4A24C;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: A4; margin: 0; }
+  html, body {
+    background: #E5E7EB;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--encre);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    background: var(--blanc);
+    margin: 12mm auto;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    position: relative; overflow: hidden;
+    padding: 18mm 18mm 22mm 18mm;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  @media print {
+    body { background: white; }
+    .page { margin: 0; box-shadow: none; }
+  }
+  .page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 4mm; border-bottom: 1px solid var(--gris-doux);
+    margin-bottom: 8mm;
+  }
+  .page-header .brand {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 9pt;
+    letter-spacing: 2.5px; color: var(--bleu-profond);
+    font-weight: 600; text-transform: uppercase;
+  }
+  .page-header .meta {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 8pt;
+    color: var(--gris-ardoise); letter-spacing: 0.5px;
+  }
+  .page-footer {
+    position: absolute; bottom: 12mm; left: 18mm; right: 18mm;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 4mm; border-top: 1px solid var(--gris-doux);
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 7.5pt;
+    color: var(--gris-ardoise); letter-spacing: 0.5px;
+  }
+  .page-footer .confidentiel { text-transform: uppercase; letter-spacing: 1.5px; }
+  .page-footer .pagination { font-weight: 600; color: var(--bleu-profond); }
+  .cover {
+    background: var(--blanc); padding: 0;
+    display: flex; flex-direction: column;
+  }
+  .cover-band {
+    height: 8mm; background: var(--bleu-profond); flex-shrink: 0;
+  }
+  .cover-content {
+    flex: 1; padding: 24mm 24mm 0 24mm;
+    display: flex; flex-direction: column;
+  }
+  .cover-brand {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 10pt;
+    letter-spacing: 4px; color: var(--bleu-signature);
+    font-weight: 600; text-transform: uppercase; margin-bottom: 4mm;
+  }
+  .cover-title {
+    font-family: 'Georgia', serif; font-size: 56pt; line-height: 0.95;
+    color: var(--bleu-profond); font-weight: 400;
+    letter-spacing: -2px; margin-bottom: 6mm;
+  }
+  .cover-title em { font-style: italic; color: var(--bleu-signature); }
+  .cover-subtitle {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 11pt;
+    color: var(--gris-ardoise); font-weight: 400; letter-spacing: 0.5px;
+    margin-bottom: 20mm; max-width: 130mm; line-height: 1.5;
+  }
+  .cover-issue {
+    display: flex; gap: 12mm; margin-bottom: 16mm;
+    padding-top: 8mm; border-top: 1px solid var(--gris-doux);
+  }
+  .cover-issue-item .label {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 7.5pt;
+    color: var(--gris-ardoise); letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 2mm;
+  }
+  .cover-issue-item .value {
+    font-family: 'Georgia', serif; font-size: 16pt;
+    color: var(--bleu-profond); font-weight: 400;
+  }
+  .cover-toc { margin-top: auto; padding-bottom: 18mm; }
+  .cover-toc-title {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 8pt;
+    letter-spacing: 2.5px; color: var(--bleu-signature);
+    text-transform: uppercase; font-weight: 600; margin-bottom: 6mm;
+  }
+  .cover-toc-list { list-style: none; }
+  .cover-toc-list li {
+    display: flex; align-items: baseline;
+    padding: 2.5mm 0; border-bottom: 1px solid var(--gris-doux);
+    font-family: 'Georgia', serif; font-size: 10.5pt;
+  }
+  .cover-toc-list li:last-child { border-bottom: none; }
+  .cover-toc-list .day { color: var(--bleu-profond); font-weight: 600; width: 38mm; }
+  .cover-toc-list .topics {
+    color: var(--gris-ardoise); flex: 1; font-size: 9.5pt; font-style: italic;
+  }
+  .cover-toc-list .count {
+    font-family: 'Helvetica', 'Arial', sans-serif; color: var(--bleu-signature);
+    font-size: 9pt; font-weight: 600;
+  }
+  .cover-footer {
+    background: var(--fond-neutre); padding: 8mm 24mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 8pt;
+    color: var(--gris-ardoise); letter-spacing: 1px; flex-shrink: 0;
+  }
+  .cover-footer .left { text-transform: uppercase; font-weight: 600; color: var(--bleu-profond); }
+  .day-section { margin-bottom: 8mm; }
+  .day-header {
+    display: flex; align-items: baseline; gap: 4mm;
+    padding-bottom: 3mm; margin-bottom: 5mm;
+    border-bottom: 2px solid var(--bleu-profond);
+  }
+  .day-header .day-name {
+    font-family: 'Georgia', serif; font-size: 18pt;
+    color: var(--bleu-profond); font-weight: 400; letter-spacing: -0.5px;
+  }
+  .day-header .day-date {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 9pt;
+    color: var(--gris-ardoise); letter-spacing: 1px;
+    text-transform: uppercase; margin-left: auto;
+  }
+  .news-item {
+    margin-bottom: 6mm; padding-bottom: 6mm;
+    border-bottom: 1px solid var(--gris-doux);
+  }
+  .news-item:last-child { border-bottom: none; margin-bottom: 0; }
+  .news-title {
+    font-family: 'Georgia', serif; font-size: 12.5pt; line-height: 1.25;
+    color: var(--bleu-profond); font-weight: 700;
+    margin-bottom: 2.5mm; letter-spacing: -0.2px;
+  }
+  .news-meta {
+    display: flex; gap: 3mm; align-items: center; margin-bottom: 3mm;
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 7.5pt;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .news-meta .tag { padding: 1mm 2.5mm; border-radius: 1mm; font-weight: 600; }
+  .tag-macro { background: var(--bleu-clair); color: var(--bleu-profond); }
+  .tag-geopol { background: #F4E1D2; color: #8B4F2C; }
+  .tag-valeurs { background: #E1ECDB; color: #3F6B3A; }
+  .tag-regul { background: #EADFEE; color: #5A3D6E; }
+  .tag-crypto { background: #FAE5D0; color: #8C5520; }
+  .tag-banque-centrale { background: var(--bleu-clair); color: var(--bleu-profond); }
+  .news-meta .source {
+    color: var(--gris-ardoise); font-style: italic;
+    text-transform: none; letter-spacing: 0.3px; font-size: 7.5pt;
+  }
+  .news-body {
+    font-family: 'Georgia', serif; font-size: 10pt; line-height: 1.55;
+    color: var(--encre); text-align: justify; hyphens: auto;
+  }
+  .news-body strong { color: var(--bleu-profond); font-weight: 700; }
+  .pos { color: var(--vert); font-weight: 700; }
+  .neg { color: var(--rouge); font-weight: 700; }
+  .neu { color: var(--ambre); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="cover-band"></div>
+  <div class="cover-content">
+    <div class="cover-brand">Beviguen Investissements</div>
+    <h1 class="cover-title">
+      Beviguen<br>
+      <em>Weekly.</em>
+    </h1>
+    <div class="cover-subtitle">
+      Synthèse hebdomadaire des marchés, de la macroéconomie et des signaux clés pour le portefeuille — préparée par l'équipe d'investissement.
+    </div>
+    <div class="cover-issue">
+      <div class="cover-issue-item">
+        <div class="label">Édition</div>
+        <div class="value">Semaine 20</div>
+      </div>
+      <div class="cover-issue-item">
+        <div class="label">Période</div>
+        <div class="value">11 — 15 mai 2026</div>
+      </div>
+      <div class="cover-issue-item">
+        <div class="label">Articles</div>
+        <div class="value">13</div>
+      </div>
+    </div>
+    <div class="cover-toc">
+      <div class="cover-toc-title">Sommaire de la semaine</div>
+      <ul class="cover-toc-list">
+        <li>
+          <span class="day">Lundi 11 mai</span>
+          <span class="topics">IPO Mistral AI à Paris, Vinci × Eiffage, Schneider Electric T1</span>
+          <span class="count">3 articles</span>
+        </li>        <li>
+          <span class="day">Mardi 12 mai</span>
+          <span class="topics">OpenAI GPT-5, AMF cyber-fraude, Stellantis ventes EV</span>
+          <span class="count">3 articles</span>
+        </li>        <li>
+          <span class="day">Mercredi 13 mai</span>
+          <span class="topics">Crédit Agricole T1, EDF Hinkley Point, Pernod Ricard</span>
+          <span class="count">3 articles</span>
+        </li>        <li>
+          <span class="day">Jeudi 14 mai</span>
+          <span class="topics">Ascension — Wall Street en vedette : Nvidia records</span>
+          <span class="count">1 article</span>
+        </li>        <li>
+          <span class="day">Vendredi 15 mai</span>
+          <span class="topics">BoE baisse taux, CAC 40 record, Saint-Gobain</span>
+          <span class="count">3 articles</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <div class="left">Confidentiel — Usage interne</div>
+    <div class="right">15 mai 2026</div>
+  </div>
+</div>
+
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 20</div>
+    <div class="meta">11 — 15 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Lundi</div>
+      <div class="day-date">11 mai 2026</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">Mistral AI annonce officiellement son introduction en Bourse à Paris</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">IPO</span>
+        <span class="source">Sources : Les Échos, Bloomberg</span>
+      </div>
+      <p class="news-body">
+        <strong>Mistral AI</strong> a officialisé lundi son projet d'introduction en Bourse sur <strong>Euronext Paris</strong>. L'opération est prévue pour la fin du premier trimestre 2027 selon les termes du communiqué. La valorisation visée se situerait entre <strong>40 et 50 milliards d'euros</strong>. <strong>Goldman Sachs</strong>, <strong>BNP Paribas</strong> et <strong>JPMorgan</strong> sont mandatés comme banques chefs de file. Le flottant attendu serait de l'ordre de 15 à 20% du capital. Cette opération devient la plus importante IPO européenne depuis celle de <strong>Holcim</strong>. <strong>Arthur Mensch</strong> conservera la majorité des droits de vote via une structure à actions à droits de vote multiples. L'État français maintiendra sa position d'actionnaire stratégique via le fonds <strong>Souveraineté</strong>. Le marché parisien voit dans cette opération un signal fort pour la Tech européenne. Plusieurs autres pépites tricolores pourraient suivre, dont <strong>Pasqal</strong> et <strong>Quandela</strong>. Le calendrier reste néanmoins suspendu aux conditions de marché et aux audits réglementaires.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Vinci : OPA hostile sur Eiffage formellement rejetée</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">M&A</span>
+        <span class="source">Sources : AFP, L'Agefi</span>
+      </div>
+      <p class="news-body">
+        Le conseil d'administration d'<strong>Eiffage</strong> a unanimement rejeté la proposition d'OPA hostile lancée par <strong>Vinci</strong>. L'offre valorisait le groupe de BTP à environ <strong>13 milliards d'euros</strong>, soit une prime de <span class="pos">+22%</span>. Le président d'Eiffage <strong>Benoît de Ruffray</strong> évoque "une opération non sollicitée et inadaptée". Les motifs du refus incluent les enjeux antitrust et la perte d'indépendance stratégique. La <strong>CGT</strong> et plusieurs syndicats ont également exprimé leur opposition au projet. <strong>Xavier Huillard</strong>, président de Vinci, n'a pas exclu une nouvelle approche ultérieure. Bercy a fait connaître sa position prudente, sans s'opposer formellement à l'opération. L'<strong>Autorité de la concurrence</strong> avait déjà signalé des préoccupations en marché des concessions. L'action <strong>Eiffage</strong> recule de <span class="neg">-8,5%</span> en séance, effaçant la prime de l'offre. <strong>Vinci</strong> progresse à l'inverse de <span class="pos">+2,1%</span>, salué par les marchés pour sa discipline. L'épisode marque néanmoins un signal de consolidation possible dans le BTP français.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Schneider Electric T1 : croissance solide, datacenters au pic</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : Reuters, Les Échos</span>
+      </div>
+      <p class="news-body">
+        <strong>Schneider Electric</strong> publie un chiffre d'affaires de <strong>9,8 Md€</strong> au premier trimestre, en hausse organique de <span class="pos">+11%</span>. La performance est nettement supérieure aux attentes du consensus à <span class="pos">+8%</span>. La division <strong>Énergie</strong> bondit de <span class="pos">+15%</span>, portée par la demande des datacenters. Les commandes dans le secteur de l'IA progressent de <span class="pos">+40%</span> sur un an. La marge opérationnelle ajustée atteint <strong>18,4%</strong>, en amélioration de 120 points de base. Le carnet de commandes franchit pour la première fois les <strong>32 Md€</strong>. <strong>Olivier Blum</strong> évoque "une demande structurelle pour l'électrification" comme moteur durable. Les acquisitions récentes contribuent à hauteur de 2,5 points de la croissance totale. Le groupe relève ses objectifs annuels de croissance organique à <span class="pos">+9-11%</span>. L'action progresse de <span class="pos">+4,8%</span>, atteignant un sommet historique à 285€. Plusieurs analystes voient dans le titre un pure-play de la transition énergétique mondiale.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">02 / 06</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 20</div>
+    <div class="meta">11 — 15 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Mardi</div>
+      <div class="day-date">12 mai 2026</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">OpenAI lance GPT-5, modèle déclaré 4 fois plus performant que GPT-4o</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Tech & IA</span>
+        <span class="source">Sources : Bloomberg, The Verge</span>
+      </div>
+      <p class="news-body">
+        <strong>OpenAI</strong> a officiellement lancé son modèle <strong>GPT-5</strong> mardi soir lors d'un événement diffusé en streaming. Le modèle est décrit comme <span class="pos">4 fois plus performant</span> que GPT-4o sur les benchmarks de raisonnement. Les capacités multimodales sont étendues à la génération vidéo native. <strong>Sam Altman</strong> revendique des progrès significatifs en mathématiques avancées et en code. Le modèle obtient un score de <strong>92%</strong> au benchmark <strong>SWE-bench</strong>, contre 70% pour Claude Sonnet 4.6. L'accès est immédiatement disponible pour les abonnés ChatGPT Plus et Pro. Une version <strong>GPT-5 Mini</strong> sera proposée gratuitement avec des limitations d'usage. Les API sont tarifées à 8$ par million de tokens en entrée et 24$ en sortie. <strong>Microsoft Copilot</strong> intégrera GPT-5 par défaut dès la mi-juin. La concurrence d'<strong>Anthropic</strong>, <strong>Google DeepMind</strong> et <strong>Mistral</strong> devra rapidement répondre. Plusieurs analystes saluent l'avance technologique mais s'interrogent sur les coûts d'entraînement croissants.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">AMF : amende record de 18 M€ contre une plateforme crypto frauduleuse</h2>
+      <div class="news-meta">
+        <span class="tag tag-regul">Justice & Régulation</span>
+        <span class="source">Sources : AMF, AFP</span>
+      </div>
+      <p class="news-body">
+        L'<strong>Autorité des marchés financiers</strong> a infligé une amende de <strong>18 millions d'euros</strong> à la plateforme <strong>CryptoYield</strong>. Le régulateur reproche à la société d'avoir proposé des produits dérivés crypto sans agrément en France. Près de <strong>45 000 clients français</strong> seraient concernés, avec des pertes estimées à 80 M€. Les dirigeants encourent également des sanctions individuelles pour exercice illégal. La <strong>Commission des sanctions</strong> évoque "des pratiques systémiquement déloyales" envers les particuliers. <strong>Marie-Anne Barbat-Layani</strong>, présidente de l'AMF, salue "une décision dissuasive". Le règlement européen <strong>MiCA</strong> entré en vigueur début 2025 renforce les bases juridiques de l'action. Plusieurs autres plateformes feraient actuellement l'objet d'enquêtes similaires. Les associations de consommateurs appellent à un durcissement des contrôles publicitaires. L'<strong>Adan</strong>, association des professionnels du secteur, salue la décision comme un signe d'assainissement. Les acteurs européens régulés bénéficient indirectement de la clarification du paysage.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Stellantis : ventes d'électriques bondissent de 38% en Europe</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : ACEA, Reuters</span>
+      </div>
+      <p class="news-body">
+        <strong>Stellantis</strong> a vu ses ventes de véhicules électriques bondir de <span class="pos">+38%</span> en Europe sur les quatre premiers mois. Le groupe occupe désormais la deuxième place du marché européen des EV, derrière <strong>Volkswagen</strong>. La <strong>Citroën ë-C3</strong> reste le best-seller avec plus de <strong>62 000 unités</strong> écoulées. La <strong>Peugeot e-3008</strong> et la <strong>Fiat 600e</strong> performent également au-dessus des attentes. La part de marché de Stellantis en EV passe à <strong>17,2%</strong>, contre 13,5% un an plus tôt. <strong>John Elkann</strong> évoque "une dynamique commerciale retrouvée" après une année 2025 difficile. La nouvelle gamme à plateforme <strong>STLA Medium</strong> rencontre une réception positive du marché. La division Maserati amorce un retour à l'équilibre opérationnel après deux ans de pertes. <strong>Jeep</strong> profite de la sortie de la <strong>Wagoneer S</strong> électrique aux États-Unis. L'action progresse de <span class="pos">+5,5%</span> en séance, rejoignant son plus haut depuis huit mois. Plusieurs analystes relèvent leurs prévisions de marges automobiles pour 2026.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">03 / 06</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 20</div>
+    <div class="meta">11 — 15 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Mercredi</div>
+      <div class="day-date">13 mai 2026</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">Crédit Agricole T1 : solide performance, distribution accrue annoncée</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : L'Agefi, AFP</span>
+      </div>
+      <p class="news-body">
+        <strong>Crédit Agricole SA</strong> confirme une excellente dynamique avec un résultat net de <strong>2,4 Md€</strong> au premier trimestre. La performance dépasse de <span class="pos">+9%</span> le consensus à 2,2 Md€. Tous les pôles d'activité contribuent positivement à la croissance des revenus. La <strong>CIB</strong> et <strong>Amundi</strong> sont les plus performants avec respectivement <span class="pos">+14%</span> et <span class="pos">+12%</span>. Le coefficient d'exploitation s'améliore à <strong>54,8%</strong>, niveau record pour le groupe. Le coût du risque reste extrêmement contenu à 21 points de base. <strong>Philippe Brassac</strong> annonce une politique de distribution renforcée pour les actionnaires. Le payout ratio est porté à <strong>60%</strong> à partir de l'exercice 2026. Un programme de rachat d'actions de <strong>1,2 Md€</strong> est lancé. L'action progresse de <span class="pos">+6,8%</span> en séance, sa meilleure performance de l'année. Le titre rejoint son plus haut historique à 17,50€, capitalisant la dynamique du secteur.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">EDF : nouveau retard sur Hinkley Point C, surcoût de 4 Md£</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : Reuters, Les Échos</span>
+      </div>
+      <p class="news-body">
+        <strong>EDF</strong> annonce un nouveau retard sur le chantier nucléaire de <strong>Hinkley Point C</strong> au Royaume-Uni. La mise en service du premier réacteur EPR est désormais prévue pour 2032 au lieu de 2030. Le surcoût additionnel est estimé à <strong>4 milliards de livres</strong>, portant le total à plus de 50 Md£. <strong>Luc Rémont</strong> évoque "les difficultés techniques persistantes du chantier britannique". L'État français devra assumer une partie de l'effort via un mécanisme de garantie. Le gouvernement britannique négocie un nouveau cadre de soutien financier avec EDF. Le projet jumeau de <strong>Sizewell C</strong> n'est pas affecté par ces difficultés à ce stade. La filière nucléaire française fait face à des questions croissantes sur ses capacités d'exécution. Les nouveaux EPR2 prévus en France suivront un calendrier distinct, selon le management. Les marchés réagissent peu, EDF n'étant plus coté depuis sa renationalisation. L'épisode pèse néanmoins sur la crédibilité internationale du programme nucléaire français.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Pernod Ricard : ventes au plus bas, restructuration annoncée</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : AFP, Bloomberg</span>
+      </div>
+      <p class="news-body">
+        <strong>Pernod Ricard</strong> publie un chiffre d'affaires de <strong>2,4 Md€</strong> au troisième trimestre fiscal, en repli organique de <span class="neg">-7,5%</span>. La Chine continue de peser lourdement, avec un recul de <span class="neg">-15%</span> sur la zone. Les <strong>États-Unis</strong> reculent également de <span class="neg">-8%</span>, pénalisés par les destockages. Le segment <strong>cognac</strong> souffre particulièrement avec une baisse globale de <span class="neg">-22%</span>. <strong>Alexandre Ricard</strong> annonce un plan de restructuration baptisé "Reignite". Le programme prévoit 1 200 suppressions de postes mondiales, principalement aux fonctions support. Les économies attendues s'élèvent à <strong>700 M€</strong> sur 24 mois, avec des coûts de restructuration de 450 M€. Le groupe accélère ses cessions d'actifs non stratégiques, notamment dans le vin. La marge opérationnelle annuelle est attendue en baisse de 350 points de base sur l'exercice. L'action recule de <span class="neg">-6,5%</span> en séance, à son plus bas depuis 2019. Plusieurs analystes voient toutefois dans ce reset un point d'inflexion à long terme.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">04 / 06</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 20</div>
+    <div class="meta">11 — 15 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Jeudi</div>
+      <div class="day-date">14 mai 2026 — Ascension</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">Nvidia T1 : nouveaux records, bénéfice par action en hausse de 110%</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Tech & IA</span>
+        <span class="source">Sources : Bloomberg, Reuters</span>
+      </div>
+      <p class="news-body">
+        <strong>Nvidia</strong> a publié des résultats spectaculaires pour son premier trimestre fiscal lors d'une séance allégée par l'Ascension en Europe. Le chiffre d'affaires atteint <strong>52,8 Md$</strong>, en hausse de <span class="pos">+78%</span> sur un an et au-dessus des attentes à 49,5 Md$. La division <strong>Data Center</strong> représente désormais <strong>92%</strong> des revenus à 48,6 Md$. Le bénéfice par action s'établit à <strong>0,98$</strong>, en croissance de <span class="pos">+110%</span>. La marge brute atteint le niveau record de <strong>78,4%</strong>, sur des produits Blackwell. La demande dépasse l'offre jusqu'à mi-2027, selon <strong>Jensen Huang</strong>. Le carnet de commandes pour <strong>Blackwell Ultra</strong> est entièrement saturé jusqu'à fin 2026. Les guidances pour le T2 dépassent largement les attentes du marché à 56 Md$. La capitalisation boursière franchit pour la première fois la barre des <strong>4 500 Md$</strong>. Le titre bondit de <span class="pos">+9,2%</span> en after-hours, entraînant les semi-conducteurs mondiaux. Plusieurs analystes relèvent leur objectif de cours au-delà de 200$ par action.
+      </p>
+    </div>
+  </div>
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Vendredi</div>
+      <div class="day-date">15 mai 2026</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">Banque d'Angleterre : baisse de 25 points de base, cycle accommodant amorcé</h2>
+      <div class="news-meta">
+        <span class="tag tag-banque-centrale">Banques centrales</span>
+        <span class="source">Sources : BoE, Reuters</span>
+      </div>
+      <p class="news-body">
+        La <strong>Banque d'Angleterre</strong> a abaissé son taux directeur de <strong>25 points de base</strong> à <strong>4,25%</strong>. La décision est prise par 7 voix contre 2 au comité de politique monétaire. <strong>Andrew Bailey</strong> évoque "un changement de phase justifié par la décélération de l'inflation". L'inflation britannique est revenue à <strong>2,1%</strong> en avril, proche de la cible. Le gouverneur évoque la possibilité d'autres baisses si la trajectoire désinflationniste se confirme. La croissance britannique est attendue à <span class="pos">+1,4%</span> pour 2026, légèrement revue à la hausse. La <strong>Livre sterling</strong> recule de <span class="neg">-0,8%</span> contre dollar à 1,26. Les rendements obligataires britanniques baissent fortement, le Gilt 10 ans à 3,82%. Le marché immobilier devrait bénéficier rapidement de cette détente monétaire. Plusieurs grandes banques annoncent déjà des baisses de taux hypothécaires. La <strong>BoE</strong> rejoint la BCE et plusieurs autres banques centrales dans le cycle accommodant. La prochaine réunion est programmée pour le 19 juin avec actualisation des prévisions.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">CAC 40 : nouveau record historique à 8 920 points</h2>
+      <div class="news-meta">
+        <span class="tag tag-macro">Marchés</span>
+        <span class="source">Sources : AFP, Boursorama</span>
+      </div>
+      <p class="news-body">
+        Le <strong>CAC 40</strong> a inscrit vendredi un nouveau record historique à <strong>8 920 points</strong> en clôture. L'indice phare parisien a progressé de <span class="pos">+1,2%</span> sur la séance et de <span class="pos">+2,8%</span> sur la semaine. La performance depuis le début de l'année s'établit à <span class="pos">+11,4%</span>. Les valeurs financières et industrielles ont porté la hausse hebdomadaire. <strong>BNP Paribas</strong>, <strong>Crédit Agricole</strong> et <strong>AXA</strong> figurent parmi les meilleures performances. Le luxe se redresse également avec <strong>LVMH</strong>, <strong>Hermès</strong> et <strong>Kering</strong> en hausse. Le contexte combine désinflation, désescalade géopolitique et baisses de taux des banques centrales. Les volumes restent toutefois modérés en cette veille de pont. La <strong>volatilité</strong> mesurée par le <strong>VIX</strong> tombe à 13, plus bas depuis fin 2024. Plusieurs stratégistes anticipent toutefois une consolidation à court terme. Les valorisations européennes restent attractives par rapport aux indices américains. Le scénario d'un retour des flux étrangers vers la zone euro se confirme progressivement.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">05 / 06</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 20</div>
+    <div class="meta">11 — 15 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Vendredi</div>
+      <div class="day-date">15 mai 2026 — suite</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">Saint-Gobain : acquisition stratégique aux États-Unis pour 2,8 Md$</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">M&A</span>
+        <span class="source">Sources : Les Échos, Reuters</span>
+      </div>
+      <p class="news-body">
+        <strong>Saint-Gobain</strong> annonce vendredi l'acquisition du groupe américain <strong>BuildPro Industries</strong> pour <strong>2,8 milliards de dollars</strong>. L'opération renforce considérablement la position du groupe sur le marché américain de la rénovation. <strong>BuildPro</strong> génère un chiffre d'affaires annuel de <strong>1,9 Md$</strong> avec une marge EBITDA de 18%. L'acquisition sera financée pour moitié par dette et pour moitié par trésorerie disponible. Les synergies sont estimées à <strong>180 M$</strong> annuels d'ici 2028, principalement sur les achats. <strong>Benoit Bazin</strong> évoque "une opération transformante pour l'Amérique du Nord". La zone représentera désormais <strong>32%</strong> du chiffre d'affaires du groupe contre 27% précédemment. La transaction reste soumise aux approbations réglementaires habituelles, attendues d'ici septembre. Aucune préoccupation antitrust significative n'est anticipée selon le management. L'action progresse de <span class="pos">+3,5%</span> en séance, saluée par les analystes pour son rationnel stratégique. Le groupe confirme ses objectifs financiers pour 2026 sans dégradation.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">06 / 06</div>
+  </div>
+</div>
+
+</body>
+</html>

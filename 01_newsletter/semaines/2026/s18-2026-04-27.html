@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Beviguen Weekly — Semaine 18</title>
+<style>
+  :root {
+    --bleu-signature: #6096C9;
+    --bleu-profond: #1F3A5F;
+    --bleu-clair: #B8D1E6;
+    --encre: #1A2332;
+    --gris-ardoise: #5A6878;
+    --gris-doux: #C8D2DC;
+    --fond-neutre: #F5F7FA;
+    --blanc: #FFFFFF;
+    --vert: #6BA368;
+    --rouge: #C25450;
+    --ambre: #D4A24C;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: A4; margin: 0; }
+  html, body {
+    background: #E5E7EB;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--encre);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    background: var(--blanc);
+    margin: 12mm auto;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    position: relative; overflow: hidden;
+    padding: 18mm 18mm 22mm 18mm;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  @media print {
+    body { background: white; }
+    .page { margin: 0; box-shadow: none; }
+  }
+  .page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 4mm; border-bottom: 1px solid var(--gris-doux);
+    margin-bottom: 8mm;
+  }
+  .page-header .brand {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 9pt;
+    letter-spacing: 2.5px; color: var(--bleu-profond);
+    font-weight: 600; text-transform: uppercase;
+  }
+  .page-header .meta {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 8pt;
+    color: var(--gris-ardoise); letter-spacing: 0.5px;
+  }
+  .page-footer {
+    position: absolute; bottom: 12mm; left: 18mm; right: 18mm;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 4mm; border-top: 1px solid var(--gris-doux);
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 7.5pt;
+    color: var(--gris-ardoise); letter-spacing: 0.5px;
+  }
+  .page-footer .confidentiel { text-transform: uppercase; letter-spacing: 1.5px; }
+  .page-footer .pagination { font-weight: 600; color: var(--bleu-profond); }
+  .cover {
+    background: var(--blanc); padding: 0;
+    display: flex; flex-direction: column;
+  }
+  .cover-band {
+    height: 8mm; background: var(--bleu-profond); flex-shrink: 0;
+  }
+  .cover-content {
+    flex: 1; padding: 24mm 24mm 0 24mm;
+    display: flex; flex-direction: column;
+  }
+  .cover-brand {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 10pt;
+    letter-spacing: 4px; color: var(--bleu-signature);
+    font-weight: 600; text-transform: uppercase; margin-bottom: 4mm;
+  }
+  .cover-title {
+    font-family: 'Georgia', serif; font-size: 56pt; line-height: 0.95;
+    color: var(--bleu-profond); font-weight: 400;
+    letter-spacing: -2px; margin-bottom: 6mm;
+  }
+  .cover-title em { font-style: italic; color: var(--bleu-signature); }
+  .cover-subtitle {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 11pt;
+    color: var(--gris-ardoise); font-weight: 400; letter-spacing: 0.5px;
+    margin-bottom: 20mm; max-width: 130mm; line-height: 1.5;
+  }
+  .cover-issue {
+    display: flex; gap: 12mm; margin-bottom: 16mm;
+    padding-top: 8mm; border-top: 1px solid var(--gris-doux);
+  }
+  .cover-issue-item .label {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 7.5pt;
+    color: var(--gris-ardoise); letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 2mm;
+  }
+  .cover-issue-item .value {
+    font-family: 'Georgia', serif; font-size: 16pt;
+    color: var(--bleu-profond); font-weight: 400;
+  }
+  .cover-toc { margin-top: auto; padding-bottom: 18mm; }
+  .cover-toc-title {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 8pt;
+    letter-spacing: 2.5px; color: var(--bleu-signature);
+    text-transform: uppercase; font-weight: 600; margin-bottom: 6mm;
+  }
+  .cover-toc-list { list-style: none; }
+  .cover-toc-list li {
+    display: flex; align-items: baseline;
+    padding: 2.5mm 0; border-bottom: 1px solid var(--gris-doux);
+    font-family: 'Georgia', serif; font-size: 10.5pt;
+  }
+  .cover-toc-list li:last-child { border-bottom: none; }
+  .cover-toc-list .day { color: var(--bleu-profond); font-weight: 600; width: 38mm; }
+  .cover-toc-list .topics {
+    color: var(--gris-ardoise); flex: 1; font-size: 9.5pt; font-style: italic;
+  }
+  .cover-toc-list .count {
+    font-family: 'Helvetica', 'Arial', sans-serif; color: var(--bleu-signature);
+    font-size: 9pt; font-weight: 600;
+  }
+  .cover-footer {
+    background: var(--fond-neutre); padding: 8mm 24mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 8pt;
+    color: var(--gris-ardoise); letter-spacing: 1px; flex-shrink: 0;
+  }
+  .cover-footer .left { text-transform: uppercase; font-weight: 600; color: var(--bleu-profond); }
+  .day-section { margin-bottom: 8mm; }
+  .day-header {
+    display: flex; align-items: baseline; gap: 4mm;
+    padding-bottom: 3mm; margin-bottom: 5mm;
+    border-bottom: 2px solid var(--bleu-profond);
+  }
+  .day-header .day-name {
+    font-family: 'Georgia', serif; font-size: 18pt;
+    color: var(--bleu-profond); font-weight: 400; letter-spacing: -0.5px;
+  }
+  .day-header .day-date {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 9pt;
+    color: var(--gris-ardoise); letter-spacing: 1px;
+    text-transform: uppercase; margin-left: auto;
+  }
+  .news-item {
+    margin-bottom: 6mm; padding-bottom: 6mm;
+    border-bottom: 1px solid var(--gris-doux);
+  }
+  .news-item:last-child { border-bottom: none; margin-bottom: 0; }
+  .news-title {
+    font-family: 'Georgia', serif; font-size: 12.5pt; line-height: 1.25;
+    color: var(--bleu-profond); font-weight: 700;
+    margin-bottom: 2.5mm; letter-spacing: -0.2px;
+  }
+  .news-meta {
+    display: flex; gap: 3mm; align-items: center; margin-bottom: 3mm;
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 7.5pt;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .news-meta .tag { padding: 1mm 2.5mm; border-radius: 1mm; font-weight: 600; }
+  .tag-macro { background: var(--bleu-clair); color: var(--bleu-profond); }
+  .tag-geopol { background: #F4E1D2; color: #8B4F2C; }
+  .tag-valeurs { background: #E1ECDB; color: #3F6B3A; }
+  .tag-regul { background: #EADFEE; color: #5A3D6E; }
+  .tag-crypto { background: #FAE5D0; color: #8C5520; }
+  .tag-banque-centrale { background: var(--bleu-clair); color: var(--bleu-profond); }
+  .news-meta .source {
+    color: var(--gris-ardoise); font-style: italic;
+    text-transform: none; letter-spacing: 0.3px; font-size: 7.5pt;
+  }
+  .news-body {
+    font-family: 'Georgia', serif; font-size: 10pt; line-height: 1.55;
+    color: var(--encre); text-align: justify; hyphens: auto;
+  }
+  .news-body strong { color: var(--bleu-profond); font-weight: 700; }
+  .pos { color: var(--vert); font-weight: 700; }
+  .neg { color: var(--rouge); font-weight: 700; }
+  .neu { color: var(--ambre); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="cover-band"></div>
+  <div class="cover-content">
+    <div class="cover-brand">Beviguen Investissements</div>
+    <h1 class="cover-title">
+      Beviguen<br>
+      <em>Weekly.</em>
+    </h1>
+    <div class="cover-subtitle">
+      Synthèse hebdomadaire des marchés, de la macroéconomie et des signaux clés pour le portefeuille — préparée par l'équipe d'investissement.
+    </div>
+    <div class="cover-issue">
+      <div class="cover-issue-item">
+        <div class="label">Édition</div>
+        <div class="value">Semaine 18</div>
+      </div>
+      <div class="cover-issue-item">
+        <div class="label">Période</div>
+        <div class="value">27 avril — 3 mai 2026</div>
+      </div>
+      <div class="cover-issue-item">
+        <div class="label">Articles</div>
+        <div class="value">12</div>
+      </div>
+    </div>
+    <div class="cover-toc">
+      <div class="cover-toc-title">Sommaire de la semaine</div>
+      <ul class="cover-toc-list">
+        <li>
+          <span class="day">Lundi 27 avril</span>
+          <span class="topics">Cessez-le-feu Iran-USA, plongeon du pétrole, FMI optimiste</span>
+          <span class="count">3 articles</span>
+        </li>        <li>
+          <span class="day">Mardi 28 avril</span>
+          <span class="topics">Sanofi T1, prudence BCE, Crédit Agricole résultats</span>
+          <span class="count">3 articles</span>
+        </li>        <li>
+          <span class="day">Mercredi 29 avril</span>
+          <span class="topics">Mistral AI levée géante, TotalEnergies T1, Bitcoin 100k$</span>
+          <span class="count">3 articles</span>
+        </li>        <li>
+          <span class="day">Jeudi 30 avril</span>
+          <span class="topics">Fed statu quo, LVMH T1, Renault solide</span>
+          <span class="count">3 articles</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <div class="left">Confidentiel — Usage interne</div>
+    <div class="right">1er mai 2026</div>
+  </div>
+</div>
+
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 18</div>
+    <div class="meta">27 avril — 3 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Lundi</div>
+      <div class="day-date">27 avril 2026</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">Accord de Vienne : cessez-le-feu signé entre Washington et Téhéran</h2>
+      <div class="news-meta">
+        <span class="tag tag-geopol">Géopolitique</span>
+        <span class="source">Sources : AFP, Reuters</span>
+      </div>
+      <p class="news-body">
+        Les négociations menées sous l'égide de l'<strong>Union européenne</strong> à Vienne ont abouti à un accord de cessez-le-feu entre les <strong>États-Unis</strong> et l'<strong>Iran</strong>. Le blocus naval américain dans le détroit d'Ormuz a été officiellement levé dans la nuit de dimanche à lundi. Le texte prévoit la reprise progressive des exportations pétrolières iraniennes dès la mi-mai. Les inspections de l'<strong>AIEA</strong> sur les sites nucléaires seront reconduites sous trente jours. Donald Trump qualifie l'accord de "meilleur deal possible" pour la stabilité régionale. Téhéran obtient en contrepartie une levée partielle des sanctions sur ses banques centrales. Les marchés saluent l'annonce avec une ouverture en forte hausse sur l'ensemble des places européennes. La Maison-Blanche prévoit un sommet avec les pays du Golfe d'ici fin mai. Cet apaisement met fin à six semaines de tensions extrêmes sur les marchés énergétiques mondiaux. Plusieurs questions restent ouvertes sur la durabilité du compromis trouvé.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Pétrole : effondrement du Brent sous 90$ après la désescalade</h2>
+      <div class="news-meta">
+        <span class="tag tag-macro">Marchés</span>
+        <span class="source">Sources : Bloomberg, L'Agefi</span>
+      </div>
+      <p class="news-body">
+        Le <strong>Brent</strong> a plongé de <span class="pos">-12%</span> à l'ouverture lundi pour s'établir à <strong>87,4$</strong> le baril. Le <strong>WTI</strong> recule également de <span class="pos">-11,8%</span> à <strong>83,2$</strong>. Cette chute brutale efface la majeure partie des gains accumulés depuis le déclenchement de la crise. Les analystes anticipent une stabilisation autour de 85$ à court terme. Les valeurs pétrolières reculent logiquement, <strong>TotalEnergies</strong> abandonne <span class="neg">-3,2%</span> et <strong>BP</strong> <span class="neg">-4,1%</span>. À l'inverse, les compagnies aériennes bondissent, avec <strong>Air France-KLM</strong> en hausse de <span class="pos">+8,5%</span>. Le secteur du tourisme et du luxe profite également du regain d'optimisme. Les anticipations d'inflation s'inversent rapidement sur les marchés obligataires. Le rendement du <strong>Bund 10 ans</strong> recule de 15 points de base. La normalisation des prix énergétiques devrait soulager les pressions inflationnistes en zone euro.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Le FMI revoit ses prévisions de croissance mondiale en hausse</h2>
+      <div class="news-meta">
+        <span class="tag tag-banque-centrale">FMI</span>
+        <span class="source">Sources : Reuters, Les Échos</span>
+      </div>
+      <p class="news-body">
+        Le <strong>Fonds monétaire international</strong> relève sa prévision de croissance mondiale 2026 à <span class="pos">+3,1%</span> contre 2,8% précédemment. Cette révision intervient quelques jours après l'accord pétrolier. Kristalina Georgieva évoque un "scénario nettement plus favorable que craint". La zone euro est attendue à <span class="pos">+1,4%</span>, en hausse de 0,3 point. Les <strong>États-Unis</strong> conservent une projection à <span class="pos">+2,2%</span>. La Chine pourrait dépasser <span class="pos">+5,1%</span> selon le scénario central. Le FMI souligne toutefois la persistance de risques liés à la dette publique. La dette mondiale demeure proche de <strong>93% du PIB</strong>, un niveau jugé préoccupant. L'institution appelle les banques centrales à maintenir une approche prudente. Les pays émergents devraient bénéficier de la baisse du dollar et des matières premières. L'inflation mondiale est désormais projetée à 2,9% pour l'année 2026.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">02 / 05</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 18</div>
+    <div class="meta">27 avril — 3 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Mardi</div>
+      <div class="day-date">28 avril 2026</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">Sanofi T1 : résultats robustes portés par Dupixent et la BU vaccins</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : Les Échos, L'Agefi</span>
+      </div>
+      <p class="news-body">
+        Le groupe <strong>Sanofi</strong> publie un chiffre d'affaires de <strong>11,2 Md€</strong> au premier trimestre, en hausse de <span class="pos">+8,4%</span> à taux constants. Le médicament phare <strong>Dupixent</strong> génère à lui seul <strong>3,8 Md€</strong> de ventes, en croissance de <span class="pos">+24%</span>. La division vaccins progresse de <span class="pos">+12%</span>, portée par les commandes pour la saison à venir. La marge opérationnelle s'établit à 31,2%, en amélioration de 90 points de base. Le BNA ajusté atteint 1,98€ par action, supérieur au consensus à 1,89€. Sanofi confirme son objectif de croissance du BNA à deux chiffres pour 2026. Les coûts liés à la séparation d'<strong>Opella</strong> sont contenus dans le calendrier prévu. L'action progresse de <span class="pos">+4,2%</span> en séance, atteignant un sommet annuel à 105€. Plusieurs courtiers relèvent leur objectif de cours après la publication. Le groupe reste confiant sur le pipeline d'immunologie attendu d'ici fin 2027.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">BCE : Lagarde insiste sur la prudence malgré la désinflation énergétique</h2>
+      <div class="news-meta">
+        <span class="tag tag-banque-centrale">Banques centrales</span>
+        <span class="source">Sources : Reuters, Bloomberg</span>
+      </div>
+      <p class="news-body">
+        <strong>Christine Lagarde</strong> a déclaré devant le Parlement européen que la <strong>BCE</strong> resterait "data-dependent" malgré le repli du pétrole. La présidente écarte tout assouplissement précipité de la politique monétaire. L'inflation sous-jacente demeure à <strong>2,4%</strong> en zone euro, encore au-dessus de la cible. Les marchés anticipent désormais une baisse de 25 points de base en juin avec une probabilité de 65%. Lagarde rappelle que les tensions salariales constituent toujours un risque. La croissance du crédit aux entreprises montre des signes timides de reprise. Plusieurs membres du conseil des gouverneurs penchent pour un statu quo prolongé. Le compte rendu de la dernière réunion révèle des divergences sur le calendrier. L'<strong>Euro</strong> se renforce contre le dollar pour atteindre 1,12, plus haut depuis février. Cette appréciation pourrait elle-même contribuer à la désinflation importée. La prochaine décision est attendue le 11 juin avec de nouvelles projections.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Crédit Agricole : trimestre solide grâce aux activités de marché</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : AFP, Les Échos</span>
+      </div>
+      <p class="news-body">
+        <strong>Crédit Agricole SA</strong> publie un résultat net part du groupe de <strong>2,1 Md€</strong> au premier trimestre, en hausse de <span class="pos">+11%</span>. Les revenus atteignent <strong>7,2 Md€</strong>, portés par la banque de financement et d'investissement. La <strong>CIB</strong> bondit de <span class="pos">+18%</span>, profitant de la volatilité des marchés pendant la crise du Golfe. La banque de proximité montre un rebond progressif après plusieurs trimestres difficiles. Le coût du risque reste contenu à 28 points de base sur l'exercice. Le ratio CET1 s'établit à <strong>11,8%</strong>, confortable au regard des exigences réglementaires. Le groupe annonce un acompte sur dividende de 0,30€ par action. La filiale <strong>Amundi</strong> contribue à hauteur de 240 M€ au résultat consolidé. L'action progresse de <span class="pos">+2,8%</span> après la publication, sous-performant toutefois ses pairs. Le management confirme tous ses objectifs financiers pour 2026 sans relèvement. Plusieurs analystes saluent la diversification mais s'inquiètent du rythme en banque de détail.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">03 / 05</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 18</div>
+    <div class="meta">27 avril — 3 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Mercredi</div>
+      <div class="day-date">29 avril 2026</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">Mistral AI lève 2,4 Md€ et atteint une valorisation de 30 Md€</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Tech & IA</span>
+        <span class="source">Sources : Bloomberg, L'Agefi</span>
+      </div>
+      <p class="news-body">
+        La pépite française <strong>Mistral AI</strong> a bouclé un tour de table de <strong>2,4 milliards d'euros</strong> en série E. La valorisation post-money atteint <strong>30 Md€</strong>, en hausse de <span class="pos">+85%</span> par rapport à la dernière levée. Le tour est mené par <strong>General Catalyst</strong> et <strong>Lightspeed</strong>, avec une participation significative de <strong>Bpifrance</strong>. L'État français entre au capital via le fonds <strong>French Tech Souveraineté</strong> à hauteur de 200 M€. Les fonds serviront à étendre les capacités de calcul européennes. Mistral prévoit l'ouverture de deux nouveaux datacenters en France et au Portugal. Le modèle <strong>Mistral Large 3</strong> est annoncé pour le quatrième trimestre. L'entreprise confirme son ambition de devenir un champion européen face aux acteurs américains. Le chiffre d'affaires aurait dépassé <strong>250 M$</strong> en rythme annualisé. Une introduction en Bourse à Paris est désormais évoquée pour 2027. Le secteur de l'IA générative français consolide ainsi sa position en Europe.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">TotalEnergies T1 : bénéfices résilients malgré la volatilité du brut</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : Reuters, AFP</span>
+      </div>
+      <p class="news-body">
+        <strong>TotalEnergies</strong> publie un résultat net ajusté de <strong>5,8 Md$</strong> au premier trimestre, en repli de <span class="neg">-8%</span>. La performance reste néanmoins supérieure aux attentes du consensus à 5,2 Md$. Le segment <strong>Exploration-Production</strong> contribue à hauteur de 3,9 Md$ malgré la volatilité. Les volumes hydrocarbures atteignent <strong>2,5 millions de barils par jour</strong>. La division <strong>Integrated Power</strong> double ses revenus à 1,2 Md$, portée par les renouvelables. Le groupe maintient son programme de rachats d'actions à 8 Md$ pour 2026. L'acompte sur dividende est fixé à 0,85€, en hausse de <span class="pos">+6%</span>. La capacité installée en renouvelables franchit le seuil de <strong>30 GW</strong>. <strong>Patrick Pouyanné</strong> évoque un "trimestre de transition" après l'épisode iranien. L'action est stable en séance, soutenue par le programme de retour aux actionnaires. La présentation détaillée aux investisseurs aura lieu le 15 mai à Londres.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Bitcoin franchit pour la première fois les 100 000 dollars</h2>
+      <div class="news-meta">
+        <span class="tag tag-crypto">Crypto</span>
+        <span class="source">Sources : Coindesk, The Block</span>
+      </div>
+      <p class="news-body">
+        Le <strong>Bitcoin</strong> a dépassé brièvement le seuil symbolique de <strong>100 000 dollars</strong> mercredi à 14h45 GMT. La crypto-monnaie a touché un plus haut historique à 100 850$ avant de se replier autour de 98 200$. La hausse atteint <span class="pos">+34%</span> depuis le début de l'année et <span class="pos">+115%</span> sur douze mois. Les flux entrants sur les ETF spot américains ont totalisé <strong>2,8 Md$</strong> en une semaine. <strong>BlackRock</strong> et <strong>Fidelity</strong> concentrent près de 70% de ces flux. La détente géopolitique et les anticipations de baisse de taux soutiennent l'appétit pour le risque. <strong>MicroStrategy</strong>, désormais rebaptisé <strong>Strategy</strong>, détient plus de 600 000 BTC en réserve. La <strong>SEC</strong> a approuvé deux nouveaux ETF, incluant un produit Ethereum à staking. Les volumes sur les exchanges majeurs ont triplé en 48 heures. Plusieurs régulateurs européens appellent à davantage de protection des investisseurs particuliers. La capitalisation totale du marché crypto franchit ainsi le seuil des 4 000 Md$.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">04 / 05</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 18</div>
+    <div class="meta">27 avril — 3 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Jeudi</div>
+      <div class="day-date">30 avril 2026</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">Fed : statu quo confirmé, le pivot reste conditionné aux données</h2>
+      <div class="news-meta">
+        <span class="tag tag-banque-centrale">Banques centrales</span>
+        <span class="source">Sources : Reuters, Bloomberg</span>
+      </div>
+      <p class="news-body">
+        La <strong>Federal Reserve</strong> a maintenu ses taux directeurs inchangés dans la fourchette 4,75-5,00% à l'issue de sa réunion du FOMC. <strong>Jerome Powell</strong> écarte tout pivot précipité malgré la désescalade énergétique. Le président rappelle que l'inflation core PCE reste à <strong>2,7%</strong>, encore au-dessus de la cible. Le marché de l'emploi américain donne des signes de modération, avec 145 000 créations attendues. Le dot plot suggère deux baisses de 25 points de base d'ici fin 2026. Les marchés intègrent désormais 75% de probabilité d'une baisse en juillet. Powell salue le rôle apaisant de l'accord USA-Iran sur les anticipations d'inflation. Aucune indication n'est donnée sur le rythme du QT, qui se poursuit normalement. Le <strong>S&P 500</strong> termine en hausse de <span class="pos">+0,8%</span> après la conférence de presse. Le rendement du Treasury 10 ans recule de 6 points de base à 4,12%. Plusieurs membres du FOMC s'expriment dans les jours qui viennent.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">LVMH T1 : le luxe rebondit, la Chine redevient un moteur</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : Les Échos, AFP</span>
+      </div>
+      <p class="news-body">
+        <strong>LVMH</strong> publie un chiffre d'affaires de <strong>21,5 Md€</strong> au premier trimestre, en hausse de <span class="pos">+4,8%</span> à taux constants. Le consensus tablait sur une croissance plus modérée à <span class="pos">+3,2%</span>. La division <strong>Mode et Maroquinerie</strong> progresse de <span class="pos">+6%</span>, portée par <strong>Louis Vuitton</strong> et <strong>Dior</strong>. Les ventes en <strong>Asie hors Japon</strong> bondissent de <span class="pos">+11%</span> après plusieurs trimestres atones. La Chine continentale enregistre la meilleure performance depuis 2023. Les <strong>vins et spiritueux</strong> restent en retrait à <span class="neg">-3%</span>, pénalisés par le cognac. Le segment <strong>Parfums et Cosmétiques</strong> progresse de <span class="pos">+5%</span>, dopé par Sephora US. <strong>Bernard Arnault</strong> évoque un "normalisation bienvenue" du tourisme chinois. L'action bondit de <span class="pos">+7,4%</span>, entraînant l'ensemble du secteur. <strong>Hermès</strong> et <strong>Kering</strong> profitent du mouvement avec respectivement +3,2% et +5,8%. Plusieurs analystes relèvent leurs objectifs sur le secteur luxe européen.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Renault : trimestre meilleur qu'attendu, dette financière réduite</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : Reuters, L'Agefi</span>
+      </div>
+      <p class="news-body">
+        <strong>Renault</strong> publie un chiffre d'affaires de <strong>11,8 Md€</strong> au premier trimestre, en croissance de <span class="pos">+5,2%</span>. La marge opérationnelle automobile atteint <strong>8,1%</strong>, en amélioration de 80 points de base sur un an. Les volumes vendus progressent de <span class="pos">+3,8%</span>, principalement portés par l'Europe et l'Amérique latine. Le segment <strong>Dacia</strong> reste la locomotive de la rentabilité, avec des marges supérieures à 11%. La <strong>R5 électrique</strong> dépasse les 30 000 unités vendues depuis son lancement. La trésorerie nette automobile s'établit désormais à <strong>2,5 Md€</strong>, contre 1,2 Md€ fin 2025. Le partenariat avec <strong>Geely</strong> sur les moteurs thermiques avance dans les délais. <strong>Luca de Meo</strong> confirme tous les objectifs financiers du plan stratégique. L'action bondit de <span class="pos">+9,5%</span> en séance, surperformant largement le secteur. Le titre rejoint son plus haut niveau depuis trois ans à 58€. Plusieurs courtiers relèvent leur recommandation à "Acheter".
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">05 / 05</div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Beviguen Weekly — Semaine 19</title>
+<style>
+  :root {
+    --bleu-signature: #6096C9;
+    --bleu-profond: #1F3A5F;
+    --bleu-clair: #B8D1E6;
+    --encre: #1A2332;
+    --gris-ardoise: #5A6878;
+    --gris-doux: #C8D2DC;
+    --fond-neutre: #F5F7FA;
+    --blanc: #FFFFFF;
+    --vert: #6BA368;
+    --rouge: #C25450;
+    --ambre: #D4A24C;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: A4; margin: 0; }
+  html, body {
+    background: #E5E7EB;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--encre);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    background: var(--blanc);
+    margin: 12mm auto;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    position: relative; overflow: hidden;
+    padding: 18mm 18mm 22mm 18mm;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  @media print {
+    body { background: white; }
+    .page { margin: 0; box-shadow: none; }
+  }
+  .page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 4mm; border-bottom: 1px solid var(--gris-doux);
+    margin-bottom: 8mm;
+  }
+  .page-header .brand {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 9pt;
+    letter-spacing: 2.5px; color: var(--bleu-profond);
+    font-weight: 600; text-transform: uppercase;
+  }
+  .page-header .meta {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 8pt;
+    color: var(--gris-ardoise); letter-spacing: 0.5px;
+  }
+  .page-footer {
+    position: absolute; bottom: 12mm; left: 18mm; right: 18mm;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 4mm; border-top: 1px solid var(--gris-doux);
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 7.5pt;
+    color: var(--gris-ardoise); letter-spacing: 0.5px;
+  }
+  .page-footer .confidentiel { text-transform: uppercase; letter-spacing: 1.5px; }
+  .page-footer .pagination { font-weight: 600; color: var(--bleu-profond); }
+  .cover {
+    background: var(--blanc); padding: 0;
+    display: flex; flex-direction: column;
+  }
+  .cover-band {
+    height: 8mm; background: var(--bleu-profond); flex-shrink: 0;
+  }
+  .cover-content {
+    flex: 1; padding: 24mm 24mm 0 24mm;
+    display: flex; flex-direction: column;
+  }
+  .cover-brand {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 10pt;
+    letter-spacing: 4px; color: var(--bleu-signature);
+    font-weight: 600; text-transform: uppercase; margin-bottom: 4mm;
+  }
+  .cover-title {
+    font-family: 'Georgia', serif; font-size: 56pt; line-height: 0.95;
+    color: var(--bleu-profond); font-weight: 400;
+    letter-spacing: -2px; margin-bottom: 6mm;
+  }
+  .cover-title em { font-style: italic; color: var(--bleu-signature); }
+  .cover-subtitle {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 11pt;
+    color: var(--gris-ardoise); font-weight: 400; letter-spacing: 0.5px;
+    margin-bottom: 20mm; max-width: 130mm; line-height: 1.5;
+  }
+  .cover-issue {
+    display: flex; gap: 12mm; margin-bottom: 16mm;
+    padding-top: 8mm; border-top: 1px solid var(--gris-doux);
+  }
+  .cover-issue-item .label {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 7.5pt;
+    color: var(--gris-ardoise); letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 2mm;
+  }
+  .cover-issue-item .value {
+    font-family: 'Georgia', serif; font-size: 16pt;
+    color: var(--bleu-profond); font-weight: 400;
+  }
+  .cover-toc { margin-top: auto; padding-bottom: 18mm; }
+  .cover-toc-title {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 8pt;
+    letter-spacing: 2.5px; color: var(--bleu-signature);
+    text-transform: uppercase; font-weight: 600; margin-bottom: 6mm;
+  }
+  .cover-toc-list { list-style: none; }
+  .cover-toc-list li {
+    display: flex; align-items: baseline;
+    padding: 2.5mm 0; border-bottom: 1px solid var(--gris-doux);
+    font-family: 'Georgia', serif; font-size: 10.5pt;
+  }
+  .cover-toc-list li:last-child { border-bottom: none; }
+  .cover-toc-list .day { color: var(--bleu-profond); font-weight: 600; width: 38mm; }
+  .cover-toc-list .topics {
+    color: var(--gris-ardoise); flex: 1; font-size: 9.5pt; font-style: italic;
+  }
+  .cover-toc-list .count {
+    font-family: 'Helvetica', 'Arial', sans-serif; color: var(--bleu-signature);
+    font-size: 9pt; font-weight: 600;
+  }
+  .cover-footer {
+    background: var(--fond-neutre); padding: 8mm 24mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 8pt;
+    color: var(--gris-ardoise); letter-spacing: 1px; flex-shrink: 0;
+  }
+  .cover-footer .left { text-transform: uppercase; font-weight: 600; color: var(--bleu-profond); }
+  .day-section { margin-bottom: 8mm; }
+  .day-header {
+    display: flex; align-items: baseline; gap: 4mm;
+    padding-bottom: 3mm; margin-bottom: 5mm;
+    border-bottom: 2px solid var(--bleu-profond);
+  }
+  .day-header .day-name {
+    font-family: 'Georgia', serif; font-size: 18pt;
+    color: var(--bleu-profond); font-weight: 400; letter-spacing: -0.5px;
+  }
+  .day-header .day-date {
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 9pt;
+    color: var(--gris-ardoise); letter-spacing: 1px;
+    text-transform: uppercase; margin-left: auto;
+  }
+  .news-item {
+    margin-bottom: 6mm; padding-bottom: 6mm;
+    border-bottom: 1px solid var(--gris-doux);
+  }
+  .news-item:last-child { border-bottom: none; margin-bottom: 0; }
+  .news-title {
+    font-family: 'Georgia', serif; font-size: 12.5pt; line-height: 1.25;
+    color: var(--bleu-profond); font-weight: 700;
+    margin-bottom: 2.5mm; letter-spacing: -0.2px;
+  }
+  .news-meta {
+    display: flex; gap: 3mm; align-items: center; margin-bottom: 3mm;
+    font-family: 'Helvetica', 'Arial', sans-serif; font-size: 7.5pt;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .news-meta .tag { padding: 1mm 2.5mm; border-radius: 1mm; font-weight: 600; }
+  .tag-macro { background: var(--bleu-clair); color: var(--bleu-profond); }
+  .tag-geopol { background: #F4E1D2; color: #8B4F2C; }
+  .tag-valeurs { background: #E1ECDB; color: #3F6B3A; }
+  .tag-regul { background: #EADFEE; color: #5A3D6E; }
+  .tag-crypto { background: #FAE5D0; color: #8C5520; }
+  .tag-banque-centrale { background: var(--bleu-clair); color: var(--bleu-profond); }
+  .news-meta .source {
+    color: var(--gris-ardoise); font-style: italic;
+    text-transform: none; letter-spacing: 0.3px; font-size: 7.5pt;
+  }
+  .news-body {
+    font-family: 'Georgia', serif; font-size: 10pt; line-height: 1.55;
+    color: var(--encre); text-align: justify; hyphens: auto;
+  }
+  .news-body strong { color: var(--bleu-profond); font-weight: 700; }
+  .pos { color: var(--vert); font-weight: 700; }
+  .neg { color: var(--rouge); font-weight: 700; }
+  .neu { color: var(--ambre); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="cover-band"></div>
+  <div class="cover-content">
+    <div class="cover-brand">Beviguen Investissements</div>
+    <h1 class="cover-title">
+      Beviguen<br>
+      <em>Weekly.</em>
+    </h1>
+    <div class="cover-subtitle">
+      Synthèse hebdomadaire des marchés, de la macroéconomie et des signaux clés pour le portefeuille — préparée par l'équipe d'investissement.
+    </div>
+    <div class="cover-issue">
+      <div class="cover-issue-item">
+        <div class="label">Édition</div>
+        <div class="value">Semaine 19</div>
+      </div>
+      <div class="cover-issue-item">
+        <div class="label">Période</div>
+        <div class="value">4 — 10 mai 2026</div>
+      </div>
+      <div class="cover-issue-item">
+        <div class="label">Articles</div>
+        <div class="value">12</div>
+      </div>
+    </div>
+    <div class="cover-toc">
+      <div class="cover-toc-title">Sommaire de la semaine</div>
+      <ul class="cover-toc-list">
+        <li>
+          <span class="day">Lundi 4 mai</span>
+          <span class="topics">Apple T2 décevant, récession Allemagne, OPEP+ assouplie</span>
+          <span class="count">3 articles</span>
+        </li>        <li>
+          <span class="day">Mardi 5 mai</span>
+          <span class="topics">Engie hydrogène, BNP Paribas T1, Microsoft × OpenAI</span>
+          <span class="count">3 articles</span>
+        </li>        <li>
+          <span class="day">Mercredi 6 mai</span>
+          <span class="topics">Société Générale T1, inflation France, Airbus livraisons</span>
+          <span class="count">3 articles</span>
+        </li>        <li>
+          <span class="day">Jeudi 7 mai</span>
+          <span class="topics">BCE baisse taux, salaires US, Carrefour</span>
+          <span class="count">3 articles</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <div class="left">Confidentiel — Usage interne</div>
+    <div class="right">8 mai 2026</div>
+  </div>
+</div>
+
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 19</div>
+    <div class="meta">4 — 10 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Lundi</div>
+      <div class="day-date">4 mai 2026</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">Apple T2 : iPhone en repli, l'IA pour booster le renouvellement</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : Bloomberg, Reuters</span>
+      </div>
+      <p class="news-body">
+        <strong>Apple</strong> publie un chiffre d'affaires de <strong>89,4 Md$</strong> au deuxième trimestre fiscal, sous les attentes à 91 Md$. Les ventes d'<strong>iPhone</strong> reculent de <span class="neg">-4,5%</span> sur un an, à 44 Md$. La division <strong>Services</strong> progresse en revanche de <span class="pos">+12%</span> à 25,8 Md$. La Chine recule de <span class="neg">-8%</span>, pénalisée par la montée en gamme des concurrents locaux. <strong>Tim Cook</strong> mise sur l'IA pour relancer le cycle de renouvellement à la rentrée. Apple Intelligence sera disponible en français et chinois dans iOS 19. La marge brute atteint un record à <strong>46,8%</strong>, dopée par le mix produits. Le programme de rachat est porté à 100 Md$ et le dividende relevé de <span class="pos">+4%</span>. L'action recule de <span class="neg">-3,2%</span> en after-hours, pénalisée par les guidances prudentes. Les analystes restent partagés sur la capacité de l'IA à doper les ventes à court terme. Le titre cède 6% depuis le début de l'année en sous-performance du Nasdaq.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Allemagne : récession technique confirmée au premier trimestre</h2>
+      <div class="news-meta">
+        <span class="tag tag-macro">Macro</span>
+        <span class="source">Sources : Destatis, AFP</span>
+      </div>
+      <p class="news-body">
+        Le PIB allemand recule de <span class="neg">-0,2%</span> au premier trimestre 2026 selon <strong>Destatis</strong>, après <span class="neg">-0,3%</span> au T4. La première économie européenne est désormais officiellement en récession technique. L'investissement des entreprises chute de <span class="neg">-1,8%</span>, plombé par l'industrie automobile et chimique. Les exportations souffrent du ralentissement de la demande chinoise. La consommation des ménages limite la casse avec une légère hausse de <span class="pos">+0,3%</span>. Le chancelier <strong>Friedrich Merz</strong> annonce un plan d'urgence de <strong>30 Md€</strong> pour l'investissement. Le gouvernement vise une réforme de la "Schuldenbremse" d'ici l'été. La <strong>Bundesbank</strong> appelle à des réformes structurelles ambitieuses. L'<strong>indice IFO</strong> donne toutefois quelques signes de stabilisation en avril. Les marchés réagissent peu, intégrant déjà cette dynamique négative. La zone euro pourrait néanmoins échapper à la récession grâce aux dynamiques française et espagnole.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">OPEP+ : accord pour augmenter la production de 1 mb/j dès juillet</h2>
+      <div class="news-meta">
+        <span class="tag tag-geopol">Énergie</span>
+        <span class="source">Sources : Reuters, Bloomberg</span>
+      </div>
+      <p class="news-body">
+        L'<strong>OPEP+</strong> annonce un accord pour augmenter sa production de <strong>1 million de barils par jour</strong> à partir de juillet. La décision intervient après l'accord de Vienne et la normalisation des flux iraniens. <strong>L'Arabie saoudite</strong> portera l'essentiel de l'effort avec 500 000 b/j supplémentaires. <strong>Les Émirats arabes unis</strong> et <strong>l'Irak</strong> contribueront pour 200 000 b/j chacun. Le ministre saoudien <strong>Abdulaziz bin Salman</strong> évoque une "normalisation prudente". La <strong>Russie</strong>, contrainte par les sanctions occidentales, restera en dessous de ses quotas. L'objectif est de stabiliser le Brent autour de 80-85$ pour assurer les revenus des producteurs. Les marchés énergétiques accueillent l'annonce avec une légère baisse, le Brent à 83,8$. Plusieurs analystes anticipent un retour vers 75$ d'ici fin 2026. Cette normalisation devrait soulager davantage les pressions inflationnistes mondiales. La prochaine réunion ministérielle est programmée pour le 30 juin à Vienne.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">02 / 05</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 19</div>
+    <div class="meta">4 — 10 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Mardi</div>
+      <div class="day-date">5 mai 2026</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">Engie annonce un mégaprojet hydrogène vert à 5 milliards d'euros</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : Les Échos, AFP</span>
+      </div>
+      <p class="news-body">
+        <strong>Engie</strong> annonce le lancement d'un projet d'hydrogène vert d'un montant total de <strong>5 milliards d'euros</strong>. Le complexe sera implanté à <strong>Fos-sur-Mer</strong> avec une capacité de 1 GW d'électrolyseurs. La mise en service est prévue par phases entre 2029 et 2031. <strong>ArcelorMittal</strong> et <strong>Air Liquide</strong> sont les principaux clients industriels engagés. Le projet bénéficie d'une enveloppe de <strong>1,5 Md€</strong> d'aides publiques européennes au titre de l'IPCEI. <strong>Catherine MacGregor</strong> évoque "un investissement stratégique pour la souveraineté énergétique". La capacité de production visée est de 100 000 tonnes d'hydrogène vert par an. Le projet doit créer environ 2 500 emplois directs et indirects dans la région. <strong>Engie</strong> partage le tour de table avec <strong>Crédit Agricole Assurances</strong> et <strong>CDC</strong>. L'action progresse de <span class="pos">+3,1%</span> sur l'annonce, retrouvant ses plus hauts annuels. Plusieurs analystes saluent la diversification dans les vecteurs énergétiques verts.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">BNP Paribas T1 : performance solide, dividende exceptionnel annoncé</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : AFP, Les Échos</span>
+      </div>
+      <p class="news-body">
+        <strong>BNP Paribas</strong> publie un résultat net part du groupe de <strong>3,4 Md€</strong> au premier trimestre, en hausse de <span class="pos">+12,4%</span>. Les revenus atteignent <strong>12,8 Md€</strong>, dépassant le consensus à 12,4 Md€. La <strong>CIB</strong> performe particulièrement bien avec une hausse des revenus de <span class="pos">+15%</span>. Le pôle <strong>Global Markets</strong> bondit de <span class="pos">+22%</span> dans un contexte de forte volatilité. La banque de détail française reste pénalisée par la pression sur les marges. Le coût du risque demeure très contenu à <strong>23 points de base</strong> sur l'exercice. Le ratio CET1 atteint <strong>12,9%</strong>, bien au-dessus des exigences réglementaires. <strong>Jean-Laurent Bonnafé</strong> annonce un dividende exceptionnel de 1,20€ par action en complément. Le programme de rachat d'actions est porté à <strong>2,5 Md€</strong> sur l'année. L'action progresse de <span class="pos">+5,8%</span>, sa plus forte hausse depuis novembre. Plusieurs analystes relèvent leur recommandation à "Acheter" sur le titre.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Microsoft et OpenAI : restructuration majeure du partenariat</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Tech & IA</span>
+        <span class="source">Sources : Bloomberg, Reuters</span>
+      </div>
+      <p class="news-body">
+        <strong>Microsoft</strong> et <strong>OpenAI</strong> annoncent une restructuration de leur partenariat historique. L'accord conclut près de neuf mois de négociations sur la gouvernance et l'usage des modèles. Microsoft conserve une participation économique réduite à <strong>33%</strong> dans la nouvelle structure for-profit. <strong>Satya Nadella</strong> obtient en contrepartie un accès prioritaire aux modèles jusqu'en 2032. OpenAI peut désormais vendre directement ses API à d'autres hyperscalers, dont AWS et GCP. La nouvelle structure ouvre la voie à une <strong>introduction en Bourse</strong> attendue pour 2027. La valorisation d'OpenAI est estimée à <strong>400 Md$</strong> selon les dernières discussions. <strong>Sam Altman</strong> évoque "un cadre plus équilibré pour servir l'humanité". Les autorités de la concurrence devront néanmoins valider l'opération avant fin août. Le titre Microsoft recule légèrement de <span class="neg">-1,2%</span> sur les inquiétudes de dilution. Plusieurs analystes restent confiants sur la création de valeur à long terme.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">03 / 05</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 19</div>
+    <div class="meta">4 — 10 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Mercredi</div>
+      <div class="day-date">6 mai 2026</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">Société Générale T1 : trimestre dégradé par les provisions sur l'immobilier</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : L'Agefi, AFP</span>
+      </div>
+      <p class="news-body">
+        <strong>Société Générale</strong> publie un résultat net part du groupe de <strong>820 M€</strong> au premier trimestre, en recul de <span class="neg">-9%</span>. La banque a passé des provisions complémentaires de <strong>340 M€</strong> sur son exposition à l'immobilier commercial. Les revenus atteignent <strong>6,9 Md€</strong>, en hausse de <span class="pos">+3,2%</span>, conformes aux attentes. La <strong>banque de financement</strong> performe bien avec une hausse de <span class="pos">+11%</span> des revenus. La division <strong>BoursoBank</strong> franchit le seuil de <strong>7 millions de clients</strong>. Le coût du risque s'établit à <strong>32 points de base</strong>, en légère détérioration. Le ratio CET1 demeure solide à <strong>13,2%</strong>, en marge de manœuvre confortable. <strong>Slawomir Krupa</strong> évoque un "trimestre de purge" pour solder les expositions douteuses. Aucun ajustement des objectifs financiers n'est annoncé pour 2026. L'action recule de <span class="neg">-4,5%</span> en séance, sous-performant nettement le secteur. Plusieurs analystes maintiennent toutefois leur recommandation positive à moyen terme.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">France : l'inflation revient à 1,2%, signe de désinflation marquée</h2>
+      <div class="news-meta">
+        <span class="tag tag-macro">Macro France</span>
+        <span class="source">Sources : Insee, AFP</span>
+      </div>
+      <p class="news-body">
+        Les prix à la consommation en France ont augmenté de <span class="pos">+0,2%</span> en avril selon l'<strong>Insee</strong>. Sur un an, l'inflation s'établit à <strong>1,2%</strong>, en net repli après le pic de mars à 1,7%. Cette désinflation est principalement portée par le repli rapide des prix de l'énergie. Les produits pétroliers reculent de <span class="pos">-8,2%</span> sur le mois, après le pic de mars. Le gaz baisse de <span class="pos">-2,4%</span> et l'électricité de <span class="pos">-1,8%</span>. Les services et l'alimentation progressent modérément à respectivement <span class="pos">+2,3%</span> et <span class="pos">+1,4%</span>. L'inflation sous-jacente reste contenue à <strong>1,1%</strong>, niveau le plus bas depuis 2021. Cette donnée pourrait conforter la <strong>BCE</strong> dans son scénario de baisse de taux. Le ministre de l'Économie évoque "des conditions favorables au pouvoir d'achat". Les anticipations d'inflation à un an se stabilisent autour de 1,5% selon les enquêtes. Le retour à la cible de 2% paraît désormais à portée de main d'ici fin 2026.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Airbus T1 : livraisons en hausse, programme A350 très dynamique</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : Reuters, Les Échos</span>
+      </div>
+      <p class="news-body">
+        <strong>Airbus</strong> publie un chiffre d'affaires de <strong>14,2 Md€</strong> au premier trimestre, en hausse de <span class="pos">+8,5%</span>. Le constructeur a livré <strong>165 avions commerciaux</strong>, en croissance de <span class="pos">+11%</span> sur un an. Le programme <strong>A350</strong> tire la croissance avec 18 livraisons et un carnet de plus de 600 unités. Les commandes nettes atteignent <strong>185 appareils</strong> sur la période. L'<strong>EBIT</strong> ajusté ressort à <strong>1,8 Md€</strong>, en progression de <span class="pos">+25%</span>. La division défense maintient son momentum avec l'accélération des programmes européens. Les difficultés de la chaîne d'approvisionnement s'atténuent progressivement, selon <strong>Guillaume Faury</strong>. Airbus confirme son objectif de 820 livraisons d'avions commerciaux pour 2026. Le titre reste stable, déjà largement valorisé après une hausse annuelle de <span class="pos">+22%</span>. Le management se montre prudent sur la montée en cadence de l'<strong>A320neo</strong>. Plusieurs analystes consolident leur recommandation positive sur le long terme.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">04 / 05</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <div class="brand">Beviguen Weekly · Semaine 19</div>
+    <div class="meta">4 — 10 mai 2026</div>
+  </div>
+
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-name">Jeudi</div>
+      <div class="day-date">7 mai 2026</div>
+    </div>
+
+    <div class="news-item">
+      <h2 class="news-title">BCE : baisse de 25 points de base, premier geste du cycle</h2>
+      <div class="news-meta">
+        <span class="tag tag-banque-centrale">Banques centrales</span>
+        <span class="source">Sources : Reuters, Bloomberg</span>
+      </div>
+      <p class="news-body">
+        La <strong>Banque centrale européenne</strong> abaisse ses taux directeurs de <strong>25 points de base</strong> à l'issue de sa réunion du jeudi. Le taux de dépôt s'établit désormais à <strong>3,25%</strong>, premier geste depuis le pic de 2024. La décision est unanime parmi les 26 membres du conseil des gouverneurs. <strong>Christine Lagarde</strong> qualifie ce geste de "premier pas d'un cycle progressif". La présidente souligne que les conditions sont désormais réunies pour un assouplissement mesuré. L'inflation core a reculé à <strong>2,0%</strong> en avril, atteignant la cible pour la première fois depuis 2021. Les nouvelles projections macroéconomiques sont publiées en même temps que la décision. La croissance 2026 est révisée à <span class="pos">+1,3%</span>, l'inflation à 2,1%. Les marchés intègrent désormais 3 baisses additionnelles d'ici fin 2026. L'<strong>Euro</strong> recule de <span class="neg">-0,6%</span> contre dollar à 1,108. Le rendement du Bund 10 ans cède 8 points de base à 2,32%.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Salaires US : ralentissement marqué, scénario Goldilocks confirmé</h2>
+      <div class="news-meta">
+        <span class="tag tag-macro">Macro US</span>
+        <span class="source">Sources : BLS, AFP</span>
+      </div>
+      <p class="news-body">
+        L'économie américaine a créé <strong>142 000 emplois</strong> en avril selon le <strong>BLS</strong>, sous les attentes à 165 000. Le taux de chômage remonte légèrement à <strong>4,1%</strong>, son plus haut niveau depuis 18 mois. La croissance des salaires horaires ralentit à <span class="pos">+3,2%</span> sur un an, contre 3,8% en mars. Cette décélération conforte le scénario d'atterrissage en douceur de l'économie. Les secteurs des services et de la santé restent les principaux contributeurs à l'emploi. L'industrie manufacturière supprime en revanche 18 000 postes sur le mois. Les marchés réagissent positivement, voyant une probabilité accrue de baisse de taux Fed. Le <strong>S&P 500</strong> termine en hausse de <span class="pos">+0,9%</span>, le <strong>Nasdaq</strong> de <span class="pos">+1,4%</span>. Le rendement du Treasury 2 ans recule de 12 points de base à 4,18%. Plusieurs économistes anticipent désormais deux baisses de la Fed dès l'été. La prochaine réunion FOMC est programmée pour le 18 juin avec dot plot révisé.
+      </p>
+    </div>
+    <div class="news-item">
+      <h2 class="news-title">Carrefour T1 : ventes décevantes, marges sous pression</h2>
+      <div class="news-meta">
+        <span class="tag tag-valeurs">Valeurs cotées</span>
+        <span class="source">Sources : L'Agefi, Reuters</span>
+      </div>
+      <p class="news-body">
+        <strong>Carrefour</strong> publie un chiffre d'affaires de <strong>22,4 Md€</strong> au premier trimestre, en hausse limitée à <span class="pos">+1,8%</span> à taux constants. Les ventes en France stagnent à 9,8 Md€, pénalisées par la concurrence des hard-discounters. Le <strong>Brésil</strong> reste le moteur avec une croissance de <span class="pos">+8%</span> à devises constantes. Les volumes en France reculent encore de <span class="neg">-1,5%</span> sur le trimestre. La marge opérationnelle se contracte de 30 points de base sur le périmètre. <strong>Alexandre Bompard</strong> évoque "un environnement de consommation difficile" en Europe de l'Ouest. Les négociations commerciales 2026 ont été particulièrement tendues avec les industriels. Le programme de rachat d'actions est maintenu à 850 M€ pour l'année. Le management confirme néanmoins ses objectifs annuels de chiffre d'affaires et marges. L'action recule de <span class="neg">-5,2%</span> en séance, à son plus bas depuis deux ans. Plusieurs analystes dégradent leur recommandation à "Neutre" sur le titre.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="confidentiel">Beviguen Weekly · Confidentiel</div>
+    <div class="pagination">05 / 05</div>
+  </div>
+</div>
+
+</body>
+</html>

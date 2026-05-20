@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beviguen Weekly — Archives</title>
+<style>
+  :root {
+    --bleu-signature: #6096C9;
+    --bleu-profond: #1F3A5F;
+    --bleu-clair: #B8D1E6;
+    --encre: #1A2332;
+    --gris-ardoise: #5A6878;
+    --gris-doux: #C8D2DC;
+    --fond-neutre: #F5F7FA;
+    --blanc: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--fond-neutre);
+    color: var(--encre);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+  }
+
+  /* =========================================================
+     BANDEAU HAUT + HÉROS
+     ========================================================= */
+  .top-band {
+    height: 8px;
+    background: var(--bleu-profond);
+  }
+
+  .hero {
+    background: var(--blanc);
+    border-bottom: 1px solid var(--gris-doux);
+    padding: 56px 0 48px 0;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .brand-line {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--bleu-signature);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-family: 'Georgia', serif;
+    font-size: 64px;
+    line-height: 0.95;
+    color: var(--bleu-profond);
+    font-weight: 400;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--bleu-signature);
+  }
+
+  .hero-subtitle {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 15px;
+    color: var(--gris-ardoise);
+    max-width: 600px;
+    line-height: 1.65;
+  }
+
+  .hero-meta {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gris-doux);
+    display: flex;
+    gap: 48px;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+  }
+  .hero-meta-item .label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--gris-ardoise);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .hero-meta-item .value {
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    color: var(--bleu-profond);
+    font-weight: 400;
+  }
+
+  /* =========================================================
+     CONTENU PRINCIPAL
+     ========================================================= */
+  main {
+    flex: 1;
+    padding: 56px 0 80px 0;
+  }
+
+  .section-title {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3.5px;
+    color: var(--bleu-signature);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--bleu-profond);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .section-title .count {
+    color: var(--gris-ardoise);
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+
+  /* =========================================================
+     LISTE DES NEWSLETTERS
+     ========================================================= */
+  .newsletter-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: var(--blanc);
+    border: 1px solid var(--gris-doux);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(31, 58, 95, 0.06);
+  }
+
+  .newsletter-list li {
+    border-bottom: 1px solid var(--gris-doux);
+    transition: background 0.18s ease;
+  }
+  .newsletter-list li:last-child { border-bottom: none; }
+  .newsletter-list li:hover { background: var(--fond-neutre); }
+
+  .newsletter-list a {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 28px 32px;
+    text-decoration: none;
+    color: var(--encre);
+  }
+
+  .week-num {
+    font-family: 'Georgia', serif;
+    font-size: 38px;
+    color: var(--bleu-profond);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -1.5px;
+    text-align: center;
+  }
+  .week-num .lbl {
+    display: block;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 9px;
+    color: var(--bleu-signature);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .nl-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .nl-title {
+    font-family: 'Georgia', serif;
+    font-size: 20px;
+    color: var(--bleu-profond);
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .nl-period {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 12px;
+    color: var(--gris-ardoise);
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+  .nl-topics {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gris-ardoise);
+    line-height: 1.5;
+  }
+
+  .nl-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+    background: var(--bleu-signature);
+    color: var(--blanc);
+  }
+
+  .arrow {
+    color: var(--bleu-signature);
+    font-size: 22px;
+    transition: transform 0.18s ease;
+    line-height: 1;
+  }
+  .newsletter-list a:hover .arrow {
+    transform: translateX(6px);
+  }
+
+  /* =========================================================
+     ABOUT
+     ========================================================= */
+  .about {
+    margin-top: 56px;
+    background: var(--blanc);
+    border-left: 4px solid var(--bleu-signature);
+    padding: 28px 32px;
+  }
+  .about-title {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    color: var(--bleu-signature);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .about-text {
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    color: var(--encre);
+    line-height: 1.7;
+    max-width: 720px;
+  }
+  .about-text strong {
+    color: var(--bleu-profond);
+  }
+
+  /* =========================================================
+     FOOTER
+     ========================================================= */
+  footer {
+    background: var(--bleu-profond);
+    color: var(--blanc);
+    padding: 36px 0;
+  }
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .footer-content .right {
+    color: var(--bleu-clair);
+    font-weight: 400;
+  }
+  .footer-content .left {
+    font-weight: 600;
+  }
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width: 640px) {
+    .hero-title { font-size: 44px; letter-spacing: -1.2px; }
+    .hero-meta { flex-direction: column; gap: 16px; }
+    .newsletter-list a {
+      grid-template-columns: auto 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px 16px;
+      padding: 20px 18px;
+    }
+    .nl-right {
+      grid-column: 1 / 3;
+      justify-content: space-between;
+    }
+    .week-num { font-size: 30px; text-align: left; }
+    .container { padding: 0 20px; }
+    .section-title { flex-direction: column; gap: 8px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-band"></div>
+
+<header class="hero">
+  <div class="container">
+    <div class="brand-line">Beviguen Investissements</div>
+    <h1 class="hero-title">Beviguen <em>Weekly.</em></h1>
+    <p class="hero-subtitle">
+      Synthèses hebdomadaires des marchés, de la macroéconomie et des signaux clés pour le portefeuille.
+      Publiées chaque vendredi par l'équipe d'investissement.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="label">Éditions disponibles</div>
+        <div class="value">3</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Dernière publication</div>
+        <div class="value">Semaine 20</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Année en cours</div>
+        <div class="value">2026</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <h2 class="section-title">
+      <span>Éditions publiées</span>
+      <span class="count">2026</span>
+    </h2>
+
+    <ul class="newsletter-list">
+
+      <li>
+        <a href="semaines/2026/s20-2026-05-11.html">
+          <div class="week-num">
+            <span class="lbl">Sem.</span>
+            20
+          </div>
+          <div class="nl-main">
+            <div class="nl-period">11 — 15 mai 2026 · 13 articles</div>
+            <div class="nl-title">Records historiques et baisses de taux coordonnées</div>
+            <div class="nl-topics">IPO Mistral AI à Paris, OPA Vinci/Eiffage rejetée, BoE baisse ses taux, CAC 40 à 8920, Nvidia records</div>
+          </div>
+          <div class="nl-right">
+            <span class="badge">Dernière</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a href="semaines/2026/s19-2026-05-04.html">
+          <div class="week-num">
+            <span class="lbl">Sem.</span>
+            19
+          </div>
+          <div class="nl-main">
+            <div class="nl-period">4 — 10 mai 2026 · 12 articles</div>
+            <div class="nl-title">Pivot BCE et désinflation confirmée en zone euro</div>
+            <div class="nl-topics">Apple T2 décevant, récession allemande, BCE baisse 25 bps, BNP Paribas dividende exceptionnel, OPEP+ assouplie</div>
+          </div>
+          <div class="nl-right">
+            <span class="arrow">→</span>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a href="semaines/2026/s18-2026-04-27.html">
+          <div class="week-num">
+            <span class="lbl">Sem.</span>
+            18
+          </div>
+          <div class="nl-main">
+            <div class="nl-period">27 avril — 3 mai 2026 · 12 articles</div>
+            <div class="nl-title">Cessez-le-feu Iran-USA et plongeon du pétrole</div>
+            <div class="nl-topics">Accord de Vienne, Brent sous 90$, Mistral AI lève 2,4 Md€, Bitcoin franchit 100k$, LVMH rebond Chine</div>
+          </div>
+          <div class="nl-right">
+            <span class="arrow">→</span>
+          </div>
+        </a>
+      </li>
+
+    </ul>
+
+    <div class="about">
+      <div class="about-title">À propos</div>
+      <p class="about-text">
+        <strong>Beviguen Weekly</strong> est la note de marché institutionnelle hebdomadaire de Beviguen Investissements.
+        Chaque édition couvre la semaine ISO en cours et propose une synthèse factuelle des actualités macro, banques centrales, valeurs cotées, justice et régulation économique. Les newsletters sont au format A4 imprimable et publiées dans cet espace après revue éditoriale.
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="left">Beviguen — Déploiement IA</div>
+      <div class="right">Confidentiel · Usage interne</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
